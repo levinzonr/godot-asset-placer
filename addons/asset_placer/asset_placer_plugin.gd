@@ -293,6 +293,10 @@ func _toggle_plugin_active() -> void:
 
 # gdlint: disable=max-returns
 func _forward_3d_gui_input(viewport_camera, event):
+	# Keys typed while RMB is held belong to the editor's free look navigation.
+	if event is InputEventKey and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		return EditorPlugin.AFTER_GUI_INPUT_PASS
+
 	if current_settings.bindings[AssetPlacerSettings.Bindings.TogglePluginActive].is_pressed(event):
 		_toggle_plugin_active()
 		return _handled()
