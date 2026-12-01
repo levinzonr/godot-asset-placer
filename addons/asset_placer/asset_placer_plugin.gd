@@ -293,8 +293,16 @@ func _toggle_plugin_active() -> void:
 
 # gdlint: disable=max-returns
 func _forward_3d_gui_input(viewport_camera, event):
-	# Keys typed while RMB is held belong to the editor's free look navigation.
-	if event is InputEventKey and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	# Keys typed during free look belong to the editor's navigation. Free look is
+	# either held with RMB or toggled with its shortcut; the editor captures the
+	# mouse while it is enabled, which is the only state a plugin can observe.
+	if (
+		event is InputEventKey
+		and (
+			Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+			or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+		)
+	):
 		return EditorPlugin.AFTER_GUI_INPUT_PASS
 
 	if current_settings.bindings[AssetPlacerSettings.Bindings.TogglePluginActive].is_pressed(event):
