@@ -1,5 +1,13 @@
 # Godot Asset Placer Changelog
 
+## 1.7.1
+
+### 🐛 Fixed
+
+- Fixed Asset Placer keyboard shortcuts triggering during 3D free-look navigation, both while holding the right mouse button and when free look is toggled with `Shift+F`. Existing key bindings are preserved. Thanks to [@ErikGS](https://github.com/ErikGS) for the contribution ([#121](https://github.com/levinzonr/godot-asset-placer/pull/121), fixes [#114](https://github.com/levinzonr/godot-asset-placer/issues/114)).
+
+---
+
 ## 1.7.0
 
 Version **1.7.0** introduces **MultiMesh instancing** for repeated static geometry, **orthographic placement**, persistent placement options, and faster browsing of large asset libraries.
