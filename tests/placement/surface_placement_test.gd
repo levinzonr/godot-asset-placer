@@ -49,7 +49,6 @@ func after_test() -> void:
 
 
 func test_ray_miss_does_not_move_preview_or_offer_placement() -> void:
-
 	var moved_on_miss := _placer.move_preview(CENTER, _camera)
 	assert_bool(moved_on_miss).is_false()
 	assert_bool(_preview.visible).is_false()
