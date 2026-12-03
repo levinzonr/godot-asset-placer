@@ -1,5 +1,14 @@
 # Godot Asset Placer Changelog
 
+## 1.7.2
+
+### 🐛 Fixed
+
+- Fixed brush placement discarding randomized rotation on the X/Z axes. Placed assets now retain their preview rotation and scale, including randomized tilt when aligning to surface normals.
+- Fixed asset placement accepting missed surface rays, preventing accidental placement when the cursor is not over a valid surface while preserving valid hits at the world origin. Thanks to Hell alarm for the contribution ([#123](https://github.com/levinzonr/godot-asset-placer/pull/123), fixes [#122](https://github.com/levinzonr/godot-asset-placer/issues/122)).
+
+---
+
 ## 1.7.1
 
 ### 🐛 Fixed
