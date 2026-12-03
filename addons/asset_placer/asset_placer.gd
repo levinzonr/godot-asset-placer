@@ -15,6 +15,7 @@ var brush_decal: Decal
 var last_placed_position: Vector3 = Vector3(INF, INF, INF)
 var _is_in_stroke: bool = false
 var _stroke_id: int = 0
+var _has_placement_point: bool = false
 
 var _is_node_transform_mode: bool = false
 var _original_transform: Transform3D
@@ -52,6 +53,7 @@ func start_placement(root: Window, asset: AssetResource, placement: GapPlacement
 
 	preview_node = AssetPreviewContainer.new()
 	preview_node.init(asset, _presenter.options, preview_material)
+	preview_node.hide()
 	root.add_child(preview_node)
 
 	if not brush_decal:
@@ -76,12 +78,17 @@ func start_node_transform(node: Node3D, placement: GapPlacementMode):
 
 
 func move_preview(mouse_position: Vector2, camera: Camera3D) -> bool:
-	if preview_node and _presenter != null:
+	_has_placement_point = false
+	if preview_node and _presenter != null and _placement_strategy != null:
 		var hit = _placement_strategy.get_placement_point(camera, mouse_position)
-		var normal = Vector3.UP
+		if hit == null:
+			if preview_node is AssetPreviewContainer:
+				preview_node.hide()
+			if brush_decal:
+				brush_decal.hide()
+			return false
 
-		if _options.align_normals and hit:
-			normal = hit.normal
+		var normal = hit.normal if _options.align_normals else Vector3.UP
 
 		var snapped_pos = _snap_position(hit.position, normal)
 		if _placement_strategy is Terrain3DAssetPlacementStrategy:
@@ -110,13 +117,14 @@ func move_preview(mouse_position: Vector2, camera: Camera3D) -> bool:
 			# AABBProvider isn't strictly needed if we just snap origin
 			preview_node.global_transform.origin = snapped_pos
 
+		_has_placement_point = true
 		return true
 	else:
 		return false
 
 
 func place_asset():
-	if preview_node and _presenter != null:
+	if preview_node and _presenter != null and _has_placement_point:
 		if _is_node_transform_mode:
 			_confirm_node_transform()
 			return true
@@ -185,7 +193,7 @@ func end_stroke():
 
 
 func should_drag_place() -> bool:
-	if not preview_node:
+	if not preview_node or not _has_placement_point:
 		return false
 	if _is_node_transform_mode:
 		return false
@@ -354,6 +362,7 @@ func _undo_node_transform(node: Node3D, original_transform: Transform3D):
 
 func stop_placement():
 	end_stroke()
+	_has_placement_point = false
 	self.asset = null
 	var was_node_transform_mode = _is_node_transform_mode
 	_is_node_transform_mode = false
@@ -367,6 +376,7 @@ func stop_placement():
 
 
 func set_placement_mode(placement_mode: GapPlacementMode):
+	_has_placement_point = false
 	var rids = []
 	if preview_node:
 		if preview_node is AssetPreviewContainer:
