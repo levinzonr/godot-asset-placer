@@ -227,10 +227,12 @@ func _get_brush_transforms() -> Array[Transform3D]:
 
 		var snapped_pos = _snap_position(hit_pos, hit_normal)
 
-		var forward_hint = t.basis.z
-		var new_basis = preview_node._get_safe_basis(hit_normal, forward_hint)
-		var scale = t.basis.get_scale()
-		new_basis = new_basis.scaled(scale)
+		var new_basis = t.basis
+		if _presenter.options.align_normals:
+			# Replace only the surface frame, preserving the child's rotation and scale.
+			var preview_basis = preview_node.global_transform.basis.orthonormalized()
+			var surface_basis = preview_node._get_safe_basis(hit_normal, preview_basis.z)
+			new_basis = surface_basis * preview_basis.inverse() * t.basis
 
 		var new_transform = Transform3D(new_basis, snapped_pos)
 
