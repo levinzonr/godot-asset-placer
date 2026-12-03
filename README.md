@@ -43,6 +43,11 @@ This is Godot Editor plugin that allows for quick asset placement and management
 - In Editor Update when new release is published on GitHub
 
 <p align="center">
+  <a href="https://youtu.be/fW-VmrJkJEo" target="_blank">
+	<img src="https://img.youtube.com/vi/fW-VmrJkJEo/0.jpg" alt="YouTube Video" />
+  </a>
+</p>
+<p align="center">
   <a href="https://youtu.be/Go2pvRrgrRc" target="_blank">
 	<img src="https://img.youtube.com/vi/Go2pvRrgrRc/0.jpg" alt="YouTube Video" />
   </a>
