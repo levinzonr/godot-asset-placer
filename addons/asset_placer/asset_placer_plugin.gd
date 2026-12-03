@@ -435,8 +435,10 @@ func _forward_3d_gui_input(viewport_camera, event):
 			# Don't handle RMB, let it pass through
 			pass
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			var handled = _asset_placer.place_asset()
-			if handled:
+			if (
+				_asset_placer.move_preview(event.position, viewport_camera)
+				and _asset_placer.place_asset()
+			):
 				return _handled()
 
 	return EditorPlugin.AFTER_GUI_INPUT_PASS
