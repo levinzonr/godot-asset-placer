@@ -5,9 +5,21 @@ var options: AssetPlacerOptions
 var preview_aabb: AABB
 var preview_rids: Array
 var preview_material: Material
+var brush_decal: Decal
 var _manual_scale := Vector3.ONE
 var _manual_rotation := Basis()
 var _stroke_id: int = 0
+
+
+func _init() -> void:
+	brush_decal = BrushDecalBuilder.build_decal()
+	brush_decal.top_level = true
+	brush_decal.hide()
+	add_child(brush_decal)
+
+
+func _get_asset_children() -> Array[Node]:
+	return get_children().filter(func(child: Node): return child != brush_decal)
 
 
 func init(p_asset: AssetResource, p_options: AssetPlacerOptions, p_material: Material) -> void:
@@ -53,9 +65,16 @@ func update_preview(snapped_pos: Vector3, normal: Vector3, is_brush_mode: bool) 
 	new_transform.origin += adjust
 	self.global_transform = new_transform
 
+	brush_decal.visible = is_brush_mode
+	if is_brush_mode:
+		brush_decal.global_transform = Transform3D(
+			_get_safe_basis(normal, Vector3.FORWARD), snapped_pos
+		)
+		brush_decal.extents = Vector3(r, 10.0, r)
+
 
 func _sync_preview_children(count: int, is_brush: bool) -> void:
-	var current_children = get_children()
+	var current_children = _get_asset_children()
 	if current_children.size() != count:
 		var active_children = []
 		for c in current_children:
@@ -80,7 +99,7 @@ func _sync_preview_children(count: int, is_brush: bool) -> void:
 					_apply_brush_instance_transform(new_child, rng)
 
 		var new_rids = []
-		for child in get_children():
+		for child in _get_asset_children():
 			if not child.is_queued_for_deletion():
 				new_rids.append_array(_get_collision_rids(child))
 		self.preview_rids.clear()
@@ -124,7 +143,7 @@ func apply_manual_transform(
 		if axis.z != 0:
 			_manual_scale.z = max(_manual_scale.z * factor, min_scale)
 
-		for child in get_children():
+		for child in _get_asset_children():
 			var new_scale = child.scale
 			if axis.x != 0:
 				new_scale.x = max(new_scale.x * factor, min_scale)
@@ -138,19 +157,19 @@ func apply_manual_transform(
 		var rot_angle = deg_to_rad(rotate_step)
 		_manual_rotation = _manual_rotation.rotated(rot_axis, rot_angle)
 
-		for child in get_children():
+		for child in _get_asset_children():
 			child.rotate(rot_axis, rot_angle)
 
 
 func force_next_stroke() -> void:
 	_stroke_id += 1
-	for child in get_children():
+	for child in _get_asset_children():
 		child.queue_free()
 
 
 func get_children_transforms() -> Array[Transform3D]:
 	var transforms: Array[Transform3D] = []
-	for child in get_children():
+	for child in _get_asset_children():
 		transforms.append(child.global_transform)
 	return transforms
 

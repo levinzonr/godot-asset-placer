@@ -11,7 +11,6 @@ var preview_rotate_step: float = 5
 
 var undo_redo: EditorUndoRedoManager
 var preview_material = load("res://addons/asset_placer/utils/preview_material.tres")
-var brush_decal: Decal
 var last_placed_position: Vector3 = Vector3(INF, INF, INF)
 var _is_in_stroke: bool = false
 var _stroke_id: int = 0
@@ -56,10 +55,6 @@ func start_placement(root: Window, asset: AssetResource, placement: GapPlacement
 	preview_node.hide()
 	root.add_child(preview_node)
 
-	if not brush_decal:
-		brush_decal = BrushDecalBuilder.build_decal()
-	root.add_child(brush_decal)
-
 	set_placement_mode(placement)
 
 	var selected := EditorInterface.get_selection().get_selected_nodes()
@@ -79,48 +74,34 @@ func start_node_transform(node: Node3D, placement: GapPlacementMode):
 
 func move_preview(mouse_position: Vector2, camera: Camera3D) -> bool:
 	_has_placement_point = false
-	if preview_node and _presenter != null and _placement_strategy != null:
-		var hit = _placement_strategy.get_placement_point(camera, mouse_position)
-		if hit == null:
-			if preview_node is AssetPreviewContainer:
-				preview_node.hide()
-			if brush_decal:
-				brush_decal.hide()
-			return false
-
-		var normal = hit.normal if _options.align_normals else Vector3.UP
-
-		var snapped_pos = _snap_position(hit.position, normal)
-		if _placement_strategy is Terrain3DAssetPlacementStrategy:
-			snapped_pos.y = _placement_strategy.terrain_3d_node.data.get_height(snapped_pos)
-
-		var is_brush_mode = _presenter.options.brush_radius > 0.0
-
-		if brush_decal and is_brush_mode:
-			brush_decal.visible = true
-			brush_decal.global_position = snapped_pos
-			brush_decal.global_transform.basis = preview_node._get_safe_basis(
-				normal, Vector3.FORWARD
-			)
-			brush_decal.extents = Vector3(
-				_presenter.options.brush_radius, 10.0, _presenter.options.brush_radius
-			)
-		elif brush_decal:
-			brush_decal.visible = false
-
-		if preview_node is AssetPreviewContainer:
-			preview_node.visible = true
-			preview_node.update_preview(snapped_pos, normal, is_brush_mode)
-		else:
-			# Node transform mode fallback
-			var forward_hint = preview_node.global_transform.basis.z
-			# AABBProvider isn't strictly needed if we just snap origin
-			preview_node.global_transform.origin = snapped_pos
-
-		_has_placement_point = true
-		return true
-	else:
+	if not preview_node or _presenter == null or _placement_strategy == null:
 		return false
+
+	var hit = _placement_strategy.get_placement_point(camera, mouse_position)
+	if hit == null:
+		if preview_node is AssetPreviewContainer:
+			preview_node.hide()
+		return false
+
+	var normal = hit.normal if _options.align_normals else Vector3.UP
+
+	var snapped_pos = _snap_position(hit.position, normal)
+	if _placement_strategy is Terrain3DAssetPlacementStrategy:
+		snapped_pos.y = _placement_strategy.terrain_3d_node.data.get_height(snapped_pos)
+
+	var is_brush_mode = _presenter.options.brush_radius > 0.0
+
+	if preview_node is AssetPreviewContainer:
+		preview_node.visible = true
+		preview_node.update_preview(snapped_pos, normal, is_brush_mode)
+	else:
+		# Node transform mode fallback
+		var forward_hint = preview_node.global_transform.basis.z
+		# AABBProvider isn't strictly needed if we just snap origin
+		preview_node.global_transform.origin = snapped_pos
+
+	_has_placement_point = true
+	return true
 
 
 func place_asset():
@@ -162,7 +143,9 @@ func place_asset():
 
 			_presenter.on_asset_placed()
 			last_placed_position = (
-				brush_decal.global_position if is_brush_mode else preview_node.global_position
+				preview_node.brush_decal.global_position
+				if is_brush_mode
+				else preview_node.global_position
 			)
 
 			if preview_node is AssetPreviewContainer:
@@ -199,7 +182,9 @@ func should_drag_place() -> bool:
 		return false
 
 	var is_brush_mode = _presenter.options.brush_radius > 0.0
-	var current_pos = brush_decal.global_position if is_brush_mode else preview_node.global_position
+	var current_pos = (
+		preview_node.brush_decal.global_position if is_brush_mode else preview_node.global_position
+	)
 
 	var aabb = preview_node.preview_aabb if preview_node is AssetPreviewContainer else AABB()
 	var spacing = max(aabb.size.x, aabb.size.z)
@@ -214,11 +199,11 @@ func should_drag_place() -> bool:
 
 func _get_brush_transforms() -> Array[Transform3D]:
 	var transforms: Array[Transform3D] = []
-	if not brush_decal or not (preview_node is AssetPreviewContainer):
+	if not (preview_node is AssetPreviewContainer):
 		return transforms
 
 	var space_state = preview_node.get_world_3d().direct_space_state
-	var brush_normal = brush_decal.global_transform.basis.y
+	var brush_normal = preview_node.brush_decal.global_transform.basis.y
 
 	for t in preview_node.get_children_transforms():
 		var query_pos = t.origin
@@ -370,9 +355,6 @@ func stop_placement():
 		preview_node.queue_free()
 	preview_node = null
 	last_placed_position = Vector3(INF, INF, INF)
-	if brush_decal:
-		brush_decal.queue_free()
-		brush_decal = null
 
 
 func set_placement_mode(placement_mode: GapPlacementMode):
