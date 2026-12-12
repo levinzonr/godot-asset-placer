@@ -43,7 +43,7 @@ func _ready():
 
 
 func _show_update_available_for_download(update: PluginUpdate):
-	update_button.text = "Version %s Availalbe" % update.version
+	update_button.text = "Version %s Available" % update.version
 	update_button.show()
 	apply_update_button.hide()
 	update_version_label.text = update.version._to_string()
@@ -62,7 +62,7 @@ func _show_update_loading(loading: bool):
 
 
 func _show_update_ready_to_apply(update: PluginUpdate):
-	update_button.text = "Version %s Availalbe" % update.version
+	update_button.text = "Version %s Available" % update.version
 	update_button.show()
 	download_update_button.hide()
 	apply_update_button.show()
