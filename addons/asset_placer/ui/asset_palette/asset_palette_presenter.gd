@@ -80,8 +80,6 @@ func _on_library_assets_changed() -> void:
 
 
 func _emit_pallete_change() -> void:
-	var asset_palette := APEditorSettingsManager.get_editor_settings().get_asset_palette()
-	var palette_count := asset_palette.get_palette_count()
 	var slot_assets: Array[AssetResource] = _build_resolved_slots()
 	palette_change.emit(slot_assets)
 
