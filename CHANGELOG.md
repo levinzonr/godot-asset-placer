@@ -1,5 +1,15 @@
 # Godot Asset Placer Changelog
 
+## 1.7.3
+
+### 🐛 Fixed
+
+- Fixed asset placement on ceilings and surfaces with inverted normals ([#128](https://github.com/levinzonr/godot-asset-placer/pull/128)).
+- Fixed the **Add to Collection** folder rule overriding **Filter by Name**, so combining these rules now correctly excludes files that do not match the name filters ([#127](https://github.com/levinzonr/godot-asset-placer/pull/127)).
+- Fixed a typo in the update button text: “Available” is now spelled correctly. Thanks to Josh Bones for the contribution ([#126](https://github.com/levinzonr/godot-asset-placer/pull/126)).
+
+---
+
 ## 1.7.2
 
 ### 🐛 Fixed
