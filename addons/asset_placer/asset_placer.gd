@@ -25,10 +25,6 @@ var _presenter: AssetPlacerPresenter:
 	get:
 		return AssetPlacerPresenter.instance
 
-var _options: AssetPlacerOptions:
-	get:
-		return AssetPlacerOptionsManager.get_options()
-
 
 func _init(undo_redo: EditorUndoRedoManager):
 	self.undo_redo = undo_redo
@@ -61,7 +57,6 @@ func start_placement(root: Window, asset: AssetResource, placement: GapPlacement
 	if selected.size() == 1 and selected[0] is Node3D and _presenter != null:
 		# Randomize the preview once
 		preview_node.force_next_stroke()
-	self.preview_aabb = AABBProvider.provide_aabb(preview_node)
 
 
 func start_node_transform(node: Node3D, placement: GapPlacementMode):
@@ -77,39 +72,43 @@ func move_preview(mouse_position: Vector2, camera: Camera3D) -> bool:
 	if not preview_node or _presenter == null or _placement_strategy == null:
 		return false
 
-	var hit = _placement_strategy.get_placement_point(camera, mouse_position)
+	var options := _presenter.options
+	var hit := _placement_strategy.get_placement_point(camera, mouse_position, options)
 	if hit == null:
 		if preview_node is AssetPreviewContainer:
 			preview_node.hide()
+		_presenter.show_error.emit("No Surface to Collide With")
 		return false
 
-	var normal = hit.normal if _options.align_normals else Vector3.UP
-
-	var snapped_pos = _snap_position(hit.position, normal)
-	if _placement_strategy is Terrain3DAssetPlacementStrategy:
-		snapped_pos.y = _placement_strategy.terrain_3d_node.data.get_height(snapped_pos)
-
-	var is_brush_mode = _presenter.options.brush_radius > 0.0
-
 	if preview_node is AssetPreviewContainer:
-		preview_node.visible = true
-		preview_node.update_preview(snapped_pos, normal, is_brush_mode)
+		preview_node.show()
+		preview_node.update_preview(hit.position, hit.normal, options.brush_radius > 0.0)
 	else:
-		# Node transform mode fallback
-		# AABBProvider isn't strictly needed if we just snap origin
-		preview_node.global_transform.origin = snapped_pos
+		preview_node.global_position = hit.position
 
 	_has_placement_point = true
 	return true
 
 
-func place_asset():
+func place_asset(camera: Camera3D):
 	if preview_node and _presenter != null and _has_placement_point:
 		if _is_node_transform_mode:
 			_confirm_node_transform()
 			return true
 		else:
 			var is_brush_mode = _presenter.options.brush_radius > 0.0
+			var transforms: Array[Transform3D] = []
+			if is_brush_mode:
+				transforms = _get_brush_transforms(camera)
+			elif preview_node is AssetPreviewContainer:
+				var preview_transforms = preview_node.get_children_transforms()
+				if preview_transforms.size() > 0:
+					transforms.append(preview_transforms[0])
+			else:
+				transforms.append(preview_node.global_transform)
+			if transforms.is_empty():
+				return false
+
 			var scene := EditorInterface.get_edited_scene_root()
 			var scene_root := _presenter.resolve_placement_parent(scene)
 			if scene_root == null:
@@ -127,16 +126,6 @@ func place_asset():
 				# Mode changes replace the strategy; history must retain its original method target.
 				undo_redo.add_do_reference(_instancing_strategy)
 				_is_in_stroke = true
-
-			var transforms: Array[Transform3D] = []
-			if is_brush_mode:
-				transforms = _get_brush_transforms()
-			elif preview_node is AssetPreviewContainer:
-				var preview_transforms = preview_node.get_children_transforms()
-				if preview_transforms.size() > 0:
-					transforms.append(preview_transforms[0])
-			else:
-				transforms.append(preview_node.global_transform)
 
 			_instancing_strategy.place_instances(asset, transforms, parent)
 
@@ -196,55 +185,10 @@ func should_drag_place() -> bool:
 	return current_pos.distance_to(last_placed_position) >= spacing
 
 
-func _get_brush_transforms() -> Array[Transform3D]:
-	var transforms: Array[Transform3D] = []
-	if not (preview_node is AssetPreviewContainer):
-		return transforms
-
-	var space_state = preview_node.get_world_3d().direct_space_state
-	var brush_normal = preview_node.brush_decal.global_transform.basis.y
-
-	for t in preview_node.get_children_transforms():
-		var query_pos = t.origin
-		var hit_pos = query_pos
-		var hit_normal = brush_normal
-
-		if _placement_strategy is Terrain3DAssetPlacementStrategy:
-			hit_pos.y = _placement_strategy.terrain_3d_node.data.get_height(query_pos)
-		else:
-			var ray_from = query_pos + brush_normal * 100.0
-			var ray_to = query_pos - brush_normal * 100.0
-			var params = PhysicsRayQueryParameters3D.new()
-			params.from = ray_from
-			params.to = ray_to
-			params.exclude = preview_node.preview_rids
-			var result = space_state.intersect_ray(params)
-			if result.has("position"):
-				hit_pos = result.position
-				if _presenter.options.align_normals:
-					hit_normal = result.normal
-
-		var snapped_pos = _snap_position(hit_pos, hit_normal)
-
-		var new_basis = t.basis
-		if _presenter.options.align_normals:
-			# Replace only the surface frame, preserving the child's rotation and scale.
-			var preview_basis = preview_node.global_transform.basis.orthonormalized()
-			var surface_basis = preview_node._get_safe_basis(hit_normal, preview_basis.z)
-			new_basis = surface_basis * preview_basis.inverse() * t.basis
-
-		var new_transform = Transform3D(new_basis, snapped_pos)
-
-		var local_bottom = Vector3(0, preview_node.preview_aabb.position.y, 0)
-		if _presenter.options.use_asset_origin:
-			local_bottom = Vector3.ZERO
-		var bottom_world = new_transform * local_bottom
-		var adjust = snapped_pos - bottom_world
-		new_transform.origin += adjust
-
-		transforms.append(new_transform)
-
-	return transforms
+func _get_brush_transforms(camera: Camera3D) -> Array[Transform3D]:
+	if preview_node is AssetPreviewContainer and _placement_strategy != null:
+		return preview_node.get_brush_transforms(camera, _placement_strategy)
+	return []
 
 
 func set_plugin_settings(settings: AssetPlacerSettings):
@@ -298,31 +242,6 @@ func transform_preview(
 			return false
 
 
-func _snap_position(hit_pos: Vector3, normal: Vector3) -> Vector3:
-	if !_options.grid_snap_enabled:
-		return hit_pos
-
-	var grid_step := _options.grid_snap_step
-
-	# Build tangent basis aligned to the surface normal
-	var n := normal.normalized()
-	var tangent := Vector3.UP.cross(n).normalized()
-	if tangent.length() < 0.001:
-		tangent = Vector3.RIGHT.cross(n).normalized()
-	var bitangent := n.cross(tangent).normalized()
-
-	var local_tangent := tangent.dot(hit_pos)
-	var local_bitangent := bitangent.dot(hit_pos)
-	var local_height := n.dot(hit_pos)
-
-	var snapped_tangent = round(local_tangent / grid_step) * grid_step
-	var snapped_bitangent = round(local_bitangent / grid_step) * grid_step
-
-	var snapped = tangent * snapped_tangent + bitangent * snapped_bitangent + n * local_height
-
-	return snapped
-
-
 func _confirm_node_transform():
 	if _is_node_transform_mode and preview_node:
 		# Create undo action for the node transformation
@@ -360,29 +279,4 @@ func stop_placement():
 
 func set_placement_mode(placement_mode: GapPlacementMode):
 	_has_placement_point = false
-	var rids = []
-	if preview_node:
-		if preview_node is AssetPreviewContainer:
-			rids = preview_node.preview_rids
-		else:
-			rids = get_collision_rids(preview_node)
-
-	if placement_mode is GapPlacementMode.SurfacePlacement:
-		_placement_strategy = SurfaceAssetPlacementStrategy.new(rids)
-	elif placement_mode is GapPlacementMode.PlanePlacement:
-		_placement_strategy = PlanePlacementStrategy.new(placement_mode.plane_options)
-	elif placement_mode is GapPlacementMode.Terrain3DPlacement:
-		_placement_strategy = Terrain3DAssetPlacementStrategy.new(
-			placement_mode.get_terrain_3d_node()
-		)
-	else:
-		push_error("Placement mode %s is not supported" % str(placement_mode))
-
-
-func get_collision_rids(node: Node) -> Array:
-	var rids = []
-	if node is CollisionObject3D:
-		rids.append(node.get_rid())
-	for child in node.get_children():
-		rids.append_array(get_collision_rids(child))
-	return rids
+	_placement_strategy = placement_mode.create_strategy(preview_node)

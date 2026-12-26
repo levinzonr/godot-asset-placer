@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cyrdplwc8vre"]
+
+[ext_resource type="PackedScene" uid="uid://drj3q1i5nrukw" path="res://demo/assets/kenney_platformer_kit/block-grass-large-tall.glb" id="1_y16h8"]
+[ext_resource type="PackedScene" uid="uid://b5rjlmslt46ud" path="res://demo/assets/kenney_platformer_kit/block-moving-large.glb" id="2_j2p20"]
+[ext_resource type="PackedScene" uid="uid://34kc248ebsf8" path="res://demo/assets/kenney_platformer_kit/block-grass-overhang-large-tall.glb" id="3_hmv6v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_convex"]
+albedo_color = Color(0.13, 0.53, 0.57, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_slab"]
+size = Vector3(6, 1.5, 5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_slab"]
+points = PackedVector3Array(-3, -0.75, -2.5, 3, -0.75, -2.5, 3, -0.75, 2.5, -3, -0.75, 2.5, -3, 0.75, -2.5, 3, 0.75, -2.5, 3, 0.75, 2.5, -3, 0.75, 2.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trimesh"]
+albedo_color = Color(0.67, 0.33, 0.18, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_slab"]
+data = PackedVector3Array(-3, 0.75, 2.5, 3, 0.75, 2.5, -3, -0.75, 2.5, 3, 0.75, 2.5, 3, -0.75, 2.5, -3, -0.75, 2.5, 3, 0.75, -2.5, -3, 0.75, -2.5, 3, -0.75, -2.5, -3, 0.75, -2.5, -3, -0.75, -2.5, 3, -0.75, -2.5, 3, 0.75, 2.5, 3, 0.75, -2.5, 3, -0.75, 2.5, 3, 0.75, -2.5, 3, -0.75, -2.5, 3, -0.75, 2.5, -3, 0.75, -2.5, -3, 0.75, 2.5, -3, -0.75, -2.5, -3, 0.75, 2.5, -3, -0.75, 2.5, -3, -0.75, -2.5, 3, 0.75, 2.5, -3, 0.75, 2.5, 3, 0.75, -2.5, -3, 0.75, 2.5, -3, 0.75, -2.5, 3, 0.75, -2.5, -3, -0.75, 2.5, 3, -0.75, 2.5, -3, -0.75, -2.5, 3, -0.75, 2.5, 3, -0.75, -2.5, -3, -0.75, -2.5)
+
+[node name="InvertedNormalsDemo" type="Node3D" unique_id=1693897695]
+
+[node name="ConvexHull" type="StaticBody3D" parent="." unique_id=788558126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ConvexHull" unique_id=1435934182]
+material_override = SubResource("StandardMaterial3D_convex")
+mesh = SubResource("BoxMesh_slab")
+
+[node name="Collision" type="CollisionShape3D" parent="ConvexHull" unique_id=1613533888]
+shape = SubResource("ConvexPolygonShape3D_slab")
+
+[node name="ConcaveTrimesh" type="StaticBody3D" parent="." unique_id=1107286590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ConcaveTrimesh" unique_id=490920454]
+material_override = SubResource("StandardMaterial3D_trimesh")
+mesh = SubResource("BoxMesh_slab")
+
+[node name="Collision" type="CollisionShape3D" parent="ConcaveTrimesh" unique_id=1603934920]
+shape = SubResource("ConcavePolygonShape3D_slab")
+
+[node name="block-grass-large-tall2" type="Node3D" parent="." unique_id=2079344879 instance=ExtResource("1_y16h8")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0.75, 0)
+metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
+
+[node name="block-grass-large-tall2 (1)" type="Node3D" parent="." unique_id=1481731216 instance=ExtResource("1_y16h8")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 0.75, 1)
+metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
+
+[node name="block-grass-large-tall2 (2)" type="Node3D" parent="." unique_id=1819574833 instance=ExtResource("1_y16h8")]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, -2, 0, 2.5000002)
+metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
+
+[node name="block-moving-large2" type="Node3D" parent="." unique_id=1962806817 instance=ExtResource("2_j2p20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, 1)
+metadata/asset_placer_res_id = "uid://b5rjlmslt46ud"
+
+[node name="block-moving-large2 (1)" type="Node3D" parent="." unique_id=241423087 instance=ExtResource("2_j2p20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.75, 0)
+metadata/asset_placer_res_id = "uid://b5rjlmslt46ud"
+
+[node name="block-grass-overhang-large-tall2" type="Node3D" parent="." unique_id=847294162 instance=ExtResource("3_hmv6v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.75, 0)
+metadata/asset_placer_res_id = "uid://34kc248ebsf8"
