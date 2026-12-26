@@ -96,7 +96,6 @@ func move_preview(mouse_position: Vector2, camera: Camera3D) -> bool:
 		preview_node.update_preview(snapped_pos, normal, is_brush_mode)
 	else:
 		# Node transform mode fallback
-		var forward_hint = preview_node.global_transform.basis.z
 		# AABBProvider isn't strictly needed if we just snap origin
 		preview_node.global_transform.origin = snapped_pos
 

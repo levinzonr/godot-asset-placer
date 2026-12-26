@@ -39,12 +39,16 @@ func remove_rule_at(index: int):
 		rules.remove_at(index)
 
 
-## Returns true if given strings passes at least one filter rule.
-func name_passes_filters(name: String) -> bool:
+## Accepts filenames that match any filter, or all filenames when no filters are configured.
+func name_passes_filters(file_name: String) -> bool:
+	var has_filter := false
 	for rule in rules:
-		if rule.do_filter(name):
-			return true
-	return rules.is_empty()
+		match rule.do_filter(file_name):
+			AssetPlacerFolderRule.FilterResult.Match:
+				return true
+			AssetPlacerFolderRule.FilterResult.NoMatch:
+				has_filter = true
+	return not has_filter
 
 
 ## Returns true if an asset is added by the folder.
