@@ -48,7 +48,7 @@ func _create_config_ui(container: Control, on_changed: Callable):
 	container.add_child(line_edit)
 
 
-func do_filter(file_name: String) -> bool:
-	if pattern.is_empty():
-		return true
-	return file_name.containsn(pattern)
+func do_filter(file_name: String) -> FilterResult:
+	if pattern.is_empty() or file_name.containsn(pattern):
+		return FilterResult.Match
+	return FilterResult.NoMatch

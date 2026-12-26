@@ -2,6 +2,8 @@
 class_name AssetPlacerFolderRule
 extends RefCounted
 
+enum FilterResult { Undetermined, Match, NoMatch }
+
 
 ## Returns the type ID for this rule (used by factory)
 func get_type_id() -> String:
@@ -61,9 +63,9 @@ func _create_config_ui(_container: Control, _on_changed: Callable):
 	pass
 
 
-## Called to filter files. Return false to skip/remove.
-func do_filter(_file_name: String) -> bool:
-	return true
+## Evaluates the filename, including its extension. Action rules return Undetermined.
+func do_filter(_file_name: String) -> FilterResult:
+	return FilterResult.Undetermined
 
 
 ## Called after an asset is added. Can modify the asset and return it.
