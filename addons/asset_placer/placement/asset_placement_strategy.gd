@@ -10,9 +10,10 @@ class CollisionHit:
 		self.position = position
 		self.normal = normal
 
-	static func zero() -> CollisionHit:
-		return CollisionHit.new(Vector3.ZERO, Vector3.UP)
-
 
 func get_placement_point(_camera: Camera3D, _mouse_position: Vector2) -> CollisionHit:
-	return CollisionHit.zero()
+	return null
+
+
+func constrain_position(position: Vector3) -> Vector3:
+	return position

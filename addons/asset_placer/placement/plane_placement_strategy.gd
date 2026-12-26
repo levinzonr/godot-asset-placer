@@ -67,4 +67,4 @@ func _create_collision_hit(
 			final_normal = -plane.normal
 		return AssetPlacementStrategy.CollisionHit.new(intersection, final_normal)
 	else:
-		return AssetPlacementStrategy.CollisionHit.zero()
+		return null

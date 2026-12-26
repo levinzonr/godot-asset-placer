@@ -56,7 +56,7 @@ func test_ray_miss_does_not_move_preview_or_offer_placement() -> void:
 
 	assert_bool(_placer.should_drag_place()).is_false()
 	if not moved_on_miss:
-		assert_bool(_placer.place_asset()).is_false()
+		assert_bool(_placer.place_asset(_camera)).is_false()
 
 
 func test_edge_miss_clears_a_valid_hit_and_preview_recovers() -> void:
@@ -76,10 +76,99 @@ func test_edge_miss_clears_a_valid_hit_and_preview_recovers() -> void:
 	assert_bool(moved_on_miss).is_false()
 	assert_bool(_placer.should_drag_place()).is_false()
 	if not moved_on_miss:
-		assert_bool(_placer.place_asset()).is_false()
+		assert_bool(_placer.place_asset(_camera)).is_false()
 	assert_bool(_preview.visible).is_false()
 
 	assert_bool(_placer.move_preview(CENTER, _camera)).is_true()
 	assert_bool(_preview.visible).is_true()
 	_placer.set_placement_mode(GapPlacementMode.SurfacePlacement.new())
 	assert_bool(_placer.should_drag_place()).is_false()
+
+
+func test_brush_placement_stays_on_ceiling_with_normal_alignment_disabled() -> void:
+	var ceiling_mesh := BoxMesh.new()
+	_add_surface(ceiling_mesh.create_convex_shape(), Vector3.UP * 0.5)
+	await _assert_brush_places_on_ceiling(false)
+
+
+func test_brush_placement_stays_on_concave_ceiling_with_normal_alignment_enabled() -> void:
+	var ceiling_mesh := BoxMesh.new()
+	_add_surface(ceiling_mesh.create_trimesh_shape(), Vector3.UP * 0.5)
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	await _assert_brush_places_on_ceiling(true)
+
+
+func test_brush_sample_follows_a_step_in_the_ceiling() -> void:
+	_add_surface(BoxShape3D.new(), Vector3.UP * 0.5)
+	var step := BoxShape3D.new()
+	step.size = Vector3(0.25, 0.5, 1.0)
+	_add_surface(step, Vector3(0.25, -0.25, 0.0))
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	await _assert_brush_places_on_ceiling(false, Vector3.DOWN * 0.5)
+
+
+func test_brush_sample_skips_a_surface_miss() -> void:
+	_add_surface(BoxShape3D.new(), Vector3.FORWARD * 0.5)
+	_preview.options.brush_radius = 1.0
+	var sample := _preview.get_child(1) as Node3D
+	sample.position.x = 1.0
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	assert_bool(_placer.move_preview(CENTER, _camera)).is_true()
+	assert_bool(_placer._get_brush_transforms(_camera).is_empty()).is_true()
+
+
+func test_plane_brush_and_single_placement_use_the_same_plane() -> void:
+	_add_surface(BoxShape3D.new(), Vector3.UP * 1.5)
+	_camera.position = Vector3.UP * 5.0
+	_camera.rotation.x = -PI * 0.5
+	_placer.set_placement_mode(GapPlacementMode.PlanePlacement.new())
+	_preview.options.brush_radius = 1.0
+	var sample := _preview.get_child(1) as Node3D
+	sample.position.x = 0.25
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	assert_bool(_placer.move_preview(CENTER, _camera)).is_true()
+	var sample_screen_pos := _camera.unproject_position(sample.global_position)
+	var placed := _placer._get_brush_transforms(_camera)
+	assert_int(placed.size()).is_equal(1)
+	if placed.size() == 1:
+		_preview.options.brush_radius = 0.0
+		assert_bool(_placer.move_preview(sample_screen_pos, _camera)).is_true()
+		assert_bool(placed[0].origin.is_equal_approx(_preview.global_position)).is_true()
+
+
+func _assert_brush_places_on_ceiling(align_normals: bool, surface_offset := Vector3.ZERO) -> void:
+	_add_surface(BoxShape3D.new(), Vector3.DOWN * 3.0)
+	_camera.position = Vector3.DOWN * 1.5
+	_camera.rotation.x = PI * 0.5
+	_preview.options.brush_radius = 1.0
+	_preview.options.align_normals = align_normals
+	_preview.options.use_asset_origin = false
+	_preview.preview_aabb = AABB(Vector3(-0.5, -0.5, -0.5), Vector3.ONE)
+	var sample := _preview.get_child(1) as Node3D
+	sample.position.x = 0.25
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	assert_bool(_placer.move_preview(CENTER, _camera)).is_true()
+	var ghost := sample.global_transform
+	var contact := ghost * (Vector3.DOWN * 0.5)
+	assert_float(contact.y).is_equal_approx(0.0, 0.001)
+	var placed := _placer._get_brush_transforms(_camera)
+	assert_int(placed.size()).is_equal(1)
+	if placed.size() == 1:
+		assert_bool(placed[0].is_equal_approx(ghost.translated(surface_offset))).is_true()
+		var expected_up := Vector3.DOWN if align_normals else Vector3.UP
+		assert_bool(placed[0].basis.y.is_equal_approx(expected_up)).is_true()
+
+
+func _add_surface(surface: Shape3D, position: Vector3) -> void:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = surface
+	body.add_child(shape)
+	_viewport.add_child(body)
+	body.position = position

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://45i5wkbsgty1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_marker"]
+shading_mode = 0
+albedo_color = Color(1, 0.88, 0.25, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_marker")
+top_radius = 0.15
+bottom_radius = 0.2
+height = 0.16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stem"]
+material = SubResource("StandardMaterial3D_marker")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tip"]
+material = SubResource("StandardMaterial3D_marker")
+top_radius = 0.0
+bottom_radius = 0.11
+height = 0.44
+
+[node name="CeilingMarker" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_base")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.29, 0)
+mesh = SubResource("CylinderMesh_stem")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 0)
+mesh = SubResource("CylinderMesh_tip")

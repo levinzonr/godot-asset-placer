@@ -20,7 +20,6 @@ func get_placement_point(camera: Camera3D, mouse_position: Vector2) -> Collision
 	params.to = ray_origin + ray_dir * ray_distance
 	var result = space_state.intersect_ray(params)
 	if not result.has("position") or not result.has("normal"):
-		AssetPlacerPresenter.instance.show_error.emit("No Surface to Collide With")
 		return null
 
 	var position: Vector3 = result.position
