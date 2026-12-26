@@ -3,7 +3,7 @@ class_name AssetPreviewContainer extends Node3D
 var asset: AssetResource
 var options: AssetPlacerOptions
 var preview_aabb: AABB
-var preview_rids: Array
+var preview_rids: Array[RID] = []
 var preview_material: Material
 var brush_decal: Decal
 var _manual_scale := Vector3.ONE
@@ -35,7 +35,7 @@ func init(p_asset: AssetResource, p_options: AssetPlacerOptions, p_material: Mat
 		rng.seed = _stroke_id
 		_apply_single_instance_transform(initial_instance, rng)
 	self.add_child(initial_instance)
-	self.preview_rids = _get_collision_rids(self)
+	preview_rids.assign(CollisionRids.collect(self))
 	_apply_preview_material(initial_instance)
 
 
@@ -56,11 +56,7 @@ func update_preview(snapped_pos: Vector3, normal: Vector3, is_brush_mode: bool) 
 	var new_basis = _get_safe_basis(normal, forward_hint).scaled(self.scale)
 	var new_transform = Transform3D(new_basis, snapped_pos)
 
-	var local_bottom = Vector3(0, preview_aabb.position.y, 0)
-	if options.use_asset_origin:
-		local_bottom = Vector3.ZERO
-
-	var bottom_world = new_transform * local_bottom
+	var bottom_world = new_transform * _get_local_bottom()
 	var adjust = snapped_pos - bottom_world
 	new_transform.origin += adjust
 	self.global_transform = new_transform
@@ -98,12 +94,12 @@ func _sync_preview_children(count: int, is_brush: bool) -> void:
 				else:
 					_apply_brush_instance_transform(new_child, rng)
 
-		var new_rids = []
+		var new_rids: Array[RID] = []
 		for child in _get_asset_children():
 			if not child.is_queued_for_deletion():
-				new_rids.append_array(_get_collision_rids(child))
-		self.preview_rids.clear()
-		self.preview_rids.append_array(new_rids)
+				new_rids.append_array(CollisionRids.collect(child))
+		# Surface placement shares this array while the brush replaces preview children.
+		preview_rids.assign(new_rids)
 
 
 func _apply_brush_instance_transform(node: Node3D, rng: RandomNumberGenerator) -> void:
@@ -174,6 +170,30 @@ func get_children_transforms() -> Array[Transform3D]:
 	return transforms
 
 
+func get_brush_transforms(camera: Camera3D, strategy: AssetPlacementStrategy) -> Array[Transform3D]:
+	var transforms: Array[Transform3D] = []
+	var local_bottom := _get_local_bottom()
+	var preview_basis := global_transform.basis.orthonormalized()
+	for child_transform in get_children_transforms():
+		var contact_point := child_transform * local_bottom
+		var hit := strategy.get_brush_placement_point(camera, contact_point, options)
+		if hit == null:
+			continue
+
+		var new_basis := child_transform.basis
+		if options.align_normals:
+			# Replace the surface frame while preserving the child's rotation and scale.
+			var surface_basis := _get_safe_basis(hit.normal, preview_basis.z)
+			new_basis = surface_basis * preview_basis.inverse() * child_transform.basis
+		transforms.append(Transform3D(new_basis, hit.position - new_basis * local_bottom))
+
+	return transforms
+
+
+func _get_local_bottom() -> Vector3:
+	return Vector3.ZERO if options.use_asset_origin else Vector3(0, preview_aabb.position.y, 0)
+
+
 func _instantiate_asset_resource(p_asset: AssetResource) -> Node3D:
 	var resource := p_asset.get_resource()
 	if resource is PackedScene:
@@ -196,15 +216,6 @@ func _apply_preview_material(node: Node) -> void:
 			node.set_surface_override_material(i, preview_material)
 	for child in node.get_children():
 		_apply_preview_material(child)
-
-
-func _get_collision_rids(node: Node) -> Array:
-	var rids = []
-	if node is CollisionObject3D:
-		rids.append(node.get_rid())
-	for child in node.get_children():
-		rids.append_array(_get_collision_rids(child))
-	return rids
 
 
 func _get_safe_basis(up: Vector3, forward_hint: Vector3) -> Basis:

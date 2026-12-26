@@ -140,6 +140,40 @@ func test_plane_brush_and_single_placement_use_the_same_plane() -> void:
 		assert_bool(placed[0].origin.is_equal_approx(_preview.global_position)).is_true()
 
 
+func test_terrain_brush_samples_behind_camera_and_resamples_snapped_height() -> void:
+	var terrain := TerrainStub.new()
+	_viewport.add_child(terrain)
+	var strategy: AssetPlacementStrategy = Terrain3DAssetPlacementStrategy.new(terrain)
+	var contact := Vector3(1.25, 0.0, 6.25)
+	assert_bool(_camera.is_position_behind(contact)).is_true()
+
+	_preview.options.align_normals = false
+	_preview.options.grid_snap_enabled = true
+	_preview.options.grid_snap_step = 1.0
+	var hit := strategy.get_brush_placement_point(_camera, contact, _preview.options)
+
+	assert_object(hit).is_not_null()
+	if hit != null:
+		assert_vector(hit.position).is_equal(Vector3(1.0, 2.0, 6.0))
+		assert_vector(hit.normal).is_equal(Vector3.UP)
+
+
+func test_surface_strategy_reads_updated_preview_collision_exclusions() -> void:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	body.add_child(shape)
+	_preview.add_child(body)
+	_preview.position = Vector3.ZERO
+	var strategy := GapPlacementMode.SurfacePlacement.new().create_strategy(_preview)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	assert_object(strategy.get_placement_point(_camera, CENTER, _preview.options)).is_not_null()
+	_preview.preview_rids.assign([body.get_rid()])
+	assert_object(strategy.get_placement_point(_camera, CENTER, _preview.options)).is_null()
+
+
 func _assert_brush_places_on_ceiling(align_normals: bool, surface_offset := Vector3.ZERO) -> void:
 	_add_surface(BoxShape3D.new(), Vector3.DOWN * 3.0)
 	_camera.position = Vector3.DOWN * 1.5
@@ -172,3 +206,16 @@ func _add_surface(surface: Shape3D, position: Vector3) -> void:
 	body.add_child(shape)
 	_viewport.add_child(body)
 	body.position = position
+
+
+class TerrainStub:
+	extends Node3D
+	var data := TerrainDataStub.new()
+
+
+class TerrainDataStub:
+	func get_height(position: Vector3) -> float:
+		return position.x * 2.0
+
+	func get_normal(_position: Vector3) -> Vector3:
+		return Vector3(1.0, 1.0, 0.0).normalized()

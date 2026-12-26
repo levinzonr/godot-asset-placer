@@ -8,7 +8,7 @@ func _init(plane_options: PlaneOptions):
 	self.plane_options = plane_options
 
 
-func get_placement_point(
+func _query_screen_point(
 	camera: Camera3D, mouse_position: Vector2
 ) -> AssetPlacementStrategy.CollisionHit:
 	var ray_origin = camera.project_ray_origin(mouse_position)
