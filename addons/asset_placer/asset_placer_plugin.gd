@@ -423,7 +423,7 @@ func _forward_3d_gui_input(viewport_camera, event):
 		if moved:
 			if event.button_mask & MOUSE_BUTTON_MASK_LEFT != 0:
 				if _asset_placer.should_drag_place():
-					var handled = _asset_placer.place_asset()
+					var handled = _asset_placer.place_asset(viewport_camera)
 					if handled:
 						return _handled()
 				return _handled()
@@ -437,7 +437,7 @@ func _forward_3d_gui_input(viewport_camera, event):
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if (
 				_asset_placer.move_preview(event.position, viewport_camera)
-				and _asset_placer.place_asset()
+				and _asset_placer.place_asset(viewport_camera)
 			):
 				return _handled()
 
