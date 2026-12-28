@@ -1,5 +1,13 @@
 # Godot Asset Placer Changelog
 
+## 1.7.4
+
+### 🐛 Fixed
+
+- Fixed asset placement on surfaces when **Run on Separate Thread** is enabled for 3D physics.
+
+---
+
 ## 1.7.3
 
 ### 🐛 Fixed
