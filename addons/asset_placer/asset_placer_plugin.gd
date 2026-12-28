@@ -62,7 +62,10 @@ func _enter_tree():
 	)
 	get_tree().root.add_child(_plane_preview)
 
-	_asset_placer = AssetPlacer.new(get_undo_redo())
+	var threaded_physics: bool = ProjectSettings.get_setting_with_override(
+		"physics/3d/run_on_separate_thread"
+	)
+	_asset_placer = AssetPlacer.new(get_undo_redo(), threaded_physics)
 	_presenter.instancing_mode_changed.connect(_asset_placer.set_instancing_mode)
 	synchronizer = Synchronize.new()
 	scene_changed.connect(_handle_scene_changed)
@@ -95,6 +98,7 @@ func _enter_tree():
 	_toolbar_button.visible = current_settings.show_toolbar_button
 
 	_presenter.placement_mode_changed.connect(_asset_placer.set_placement_mode)
+	_presenter.parent_changed.connect(_asset_placer.cancel_pending_placement.unbind(1))
 
 	synchronizer.sync_complete.connect(_on_sync_complete)
 
@@ -418,30 +422,30 @@ func _forward_3d_gui_input(viewport_camera, event):
 			_presenter.cancel()
 			return _handled()
 
-	if event is InputEventMouseMotion:
-		var moved = _asset_placer.move_preview(event.position, viewport_camera)
-		if moved:
-			if event.button_mask & MOUSE_BUTTON_MASK_LEFT != 0:
-				if _asset_placer.should_drag_place():
-					var handled = _asset_placer.place_asset(viewport_camera)
-					if handled:
-						return _handled()
-				return _handled()
-			if event.button_mask == 0:
-				return _handled()
-
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_RIGHT:
-			# Don't handle RMB, let it pass through
-			pass
-		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if (
-				_asset_placer.move_preview(event.position, viewport_camera)
-				and _asset_placer.place_asset(viewport_camera)
-			):
-				return _handled()
+	if event is InputEventMouse and _handle_placement_mouse_event(viewport_camera, event):
+		return _handled()
 
 	return EditorPlugin.AFTER_GUI_INPUT_PASS
+
+
+func _handle_placement_mouse_event(camera: Camera3D, event: InputEventMouse) -> bool:
+	var action := AssetPlacer.PlacementAction.PREVIEW
+	if event is InputEventMouseMotion:
+		if event.button_mask & MOUSE_BUTTON_MASK_LEFT != 0:
+			action = AssetPlacer.PlacementAction.DRAG
+	elif (
+		event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+	):
+		action = AssetPlacer.PlacementAction.PLACE
+	else:
+		return false
+
+	var result := _asset_placer.request_placement(camera, event.position, action)
+	# Consume eligible events even when the surface query is deferred.
+	return (
+		result != AssetPlacementStrategy.ActionResult.SKIPPED
+		and (action != AssetPlacer.PlacementAction.PREVIEW or event.button_mask == 0)
+	)
 
 
 func _show_plugin_up_to_date():

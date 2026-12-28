@@ -33,7 +33,7 @@ func before_test() -> void:
 	_viewport.add_child(_preview)
 	_preview.position = INITIAL_POSITION
 
-	_placer = AssetPlacer.new(null)
+	_placer = AssetPlacer.new(null, true)
 	_placer.preview_node = _preview
 	_placer.set_placement_mode(GapPlacementMode.SurfacePlacement.new())
 	await get_tree().physics_frame
@@ -57,6 +57,46 @@ func test_ray_miss_does_not_move_preview_or_offer_placement() -> void:
 	assert_bool(_placer.should_drag_place()).is_false()
 	if not moved_on_miss:
 		assert_bool(_placer.place_asset(_camera)).is_false()
+
+
+func test_deferred_surface_preview_is_discarded_when_the_strategy_changes() -> void:
+	_add_surface(BoxShape3D.new(), Vector3.FORWARD * 0.5)
+	AssetPlacerPresenter.instance.set_active(true)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	var action := AssetPlacer.PlacementAction.PREVIEW
+	assert_int(_placer.request_placement(_camera, CENTER, action)).is_equal(
+		AssetPlacementStrategy.ActionResult.DEFERRED
+	)
+	assert_vector(_preview.position).is_equal(INITIAL_POSITION)
+
+	_placer.set_placement_mode(GapPlacementMode.SurfacePlacement.new())
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	assert_vector(_preview.position).is_equal(INITIAL_POSITION)
+
+	assert_int(_placer.request_placement(_camera, CENTER, action)).is_equal(
+		AssetPlacementStrategy.ActionResult.DEFERRED
+	)
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	assert_bool(_preview.position.is_zero_approx()).is_true()
+
+	var plane_origin := Vector3.BACK
+	var plane := PlaneOptions.new(Vector3.BACK, plane_origin)
+	_placer.set_placement_mode(GapPlacementMode.PlanePlacement.new(plane))
+	assert_int(_placer.request_placement(_camera, CENTER, action)).is_equal(
+		AssetPlacementStrategy.ActionResult.APPLIED
+	)
+	assert_bool(_preview.position.is_equal_approx(plane_origin)).is_true()
+
+	var plane_behind_camera := PlaneOptions.new(Vector3.BACK, Vector3.BACK * 10.0)
+	_placer.set_placement_mode(GapPlacementMode.PlanePlacement.new(plane_behind_camera))
+	assert_int(_placer.request_placement(_camera, CENTER, action)).is_equal(
+		AssetPlacementStrategy.ActionResult.SKIPPED
+	)
+	assert_bool(_preview.visible).is_false()
 
 
 func test_edge_miss_clears_a_valid_hit_and_preview_recovers() -> void:
@@ -117,6 +157,25 @@ func test_brush_sample_skips_a_surface_miss() -> void:
 
 	assert_bool(_placer.move_preview(CENTER, _camera)).is_true()
 	assert_bool(_placer._get_brush_transforms(_camera).is_empty()).is_true()
+
+
+func test_brush_regenerates_samples_for_two_strokes_in_one_tick() -> void:
+	var asset := AssetResource.new("", "Box")
+	asset._resource = BoxMesh.new()
+	_preview.asset = asset
+	_preview.options.brush_radius = 1.0
+	_preview.options.brush_density = 1.0
+	_preview.preview_aabb = AABB(Vector3(-0.5, -0.5, -0.5), Vector3.ONE)
+
+	_preview.update_preview(Vector3.ZERO, Vector3.UP, true)
+	var first_stroke := _preview.get_children_transforms()
+	_preview.force_next_stroke()
+	_preview.update_preview(Vector3.ZERO, Vector3.UP, true)
+	var next_stroke := _preview.get_children_transforms()
+
+	assert_int(first_stroke.size()).is_equal(3)
+	assert_int(next_stroke.size()).is_equal(3)
+	assert_bool(first_stroke == next_stroke).is_false()
 
 
 func test_plane_brush_and_single_placement_use_the_same_plane() -> void:

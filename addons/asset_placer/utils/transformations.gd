@@ -45,3 +45,28 @@ static func transform_scale(
 static func make_uniform(v: Vector3) -> Vector3:
 	var avg = (v.x + v.y + v.z) / 3.0
 	return Vector3(avg, avg, avg)
+
+
+static func basis_from_normal(up: Vector3, forward_hint: Vector3) -> Basis:
+	up = up.normalized()
+	var forward = forward_hint.normalized()
+
+	if abs(up.dot(forward)) > 0.99:
+		if abs(up.dot(Vector3.UP)) < 0.9:
+			forward = Vector3.UP
+		else:
+			forward = Vector3.FORWARD
+
+	var right = up.cross(forward).normalized()
+
+	if right.length() < 0.001:
+		right = up.cross(Vector3.FORWARD).normalized()
+		if right.length() < 0.001:
+			right = up.cross(Vector3.RIGHT).normalized()
+
+	forward = right.cross(up).normalized()
+
+	if up.length() < 0.001 or right.length() < 0.001 or forward.length() < 0.001:
+		return Basis()
+
+	return Basis(right, up, forward).orthonormalized()

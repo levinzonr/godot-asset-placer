@@ -1,6 +1,8 @@
 class_name AssetPlacementStrategy
 extends RefCounted
 
+enum ActionResult { SKIPPED, APPLIED, DEFERRED }
+
 
 class CollisionHit:
 	var position: Vector3
@@ -9,6 +11,17 @@ class CollisionHit:
 	func _init(position: Vector3, normal: Vector3):
 		self.position = position
 		self.normal = normal
+
+
+## Runs a placement action and reports whether it applied, or schedules it for a safe tick.
+func dispatch_placement(
+	_tree: SceneTree, _threaded_physics: bool, action: Callable
+) -> ActionResult:
+	return ActionResult.APPLIED if action.call() else ActionResult.SKIPPED
+
+
+func cancel_deferred_placement() -> void:
+	pass
 
 
 ## Resolves the cursor hit with alignment and snapping applied. Returns null on a miss.
@@ -23,6 +36,29 @@ func get_brush_placement_point(
 	camera: Camera3D, contact_point: Vector3, options: AssetPlacerOptions
 ) -> CollisionHit:
 	return _resolve_hit(_query_world_point(camera, contact_point), options)
+
+
+## Projects brush samples onto the placement surface, preserving their relative rotation and scale.
+func resolve_brush_transforms(
+	camera: Camera3D,
+	samples: Array[Transform3D],
+	local_contact: Vector3,
+	preview_basis: Basis,
+	options: AssetPlacerOptions,
+) -> Array[Transform3D]:
+	var transforms: Array[Transform3D] = []
+	for sample in samples:
+		var hit := get_brush_placement_point(camera, sample * local_contact, options)
+		if hit == null:
+			continue
+
+		var basis := sample.basis
+		if options.align_normals:
+			var surface_basis := AssetTransformations.basis_from_normal(hit.normal, preview_basis.z)
+			basis = surface_basis * preview_basis.inverse() * basis
+		transforms.append(Transform3D(basis, hit.position - basis * local_contact))
+
+	return transforms
 
 
 func _query_screen_point(_camera: Camera3D, _mouse_position: Vector2) -> CollisionHit:

@@ -19,7 +19,9 @@ func _init() -> void:
 
 
 func _get_asset_children() -> Array[Node]:
-	return get_children().filter(func(child: Node): return child != brush_decal)
+	return get_children().filter(
+		func(child: Node): return child != brush_decal and not child.is_queued_for_deletion()
+	)
 
 
 func init(p_asset: AssetResource, p_options: AssetPlacerOptions, p_material: Material) -> void:
@@ -53,10 +55,10 @@ func update_preview(snapped_pos: Vector3, normal: Vector3, is_brush_mode: bool) 
 	_sync_preview_children(amount_to_spawn, is_brush_mode)
 
 	var forward_hint = global_transform.basis.z
-	var new_basis = _get_safe_basis(normal, forward_hint).scaled(self.scale)
+	var new_basis = AssetTransformations.basis_from_normal(normal, forward_hint).scaled(self.scale)
 	var new_transform = Transform3D(new_basis, snapped_pos)
 
-	var bottom_world = new_transform * _get_local_bottom()
+	var bottom_world = new_transform * get_local_contact_point()
 	var adjust = snapped_pos - bottom_world
 	new_transform.origin += adjust
 	self.global_transform = new_transform
@@ -64,42 +66,32 @@ func update_preview(snapped_pos: Vector3, normal: Vector3, is_brush_mode: bool) 
 	brush_decal.visible = is_brush_mode
 	if is_brush_mode:
 		brush_decal.global_transform = Transform3D(
-			_get_safe_basis(normal, Vector3.FORWARD), snapped_pos
+			AssetTransformations.basis_from_normal(normal, Vector3.FORWARD), snapped_pos
 		)
 		brush_decal.extents = Vector3(r, 10.0, r)
 
 
 func _sync_preview_children(count: int, is_brush: bool) -> void:
-	var current_children = _get_asset_children()
-	if current_children.size() != count:
-		var active_children = []
-		for c in current_children:
-			if not c.is_queued_for_deletion():
-				active_children.append(c)
+	var current_children := _get_asset_children()
+	if current_children.size() == count:
+		return
 
-		if active_children.size() != count:
-			for child in active_children:
-				child.queue_free()
+	for child in current_children:
+		child.queue_free()
 
-			var rng = RandomNumberGenerator.new()
-			rng.seed = _stroke_id
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _stroke_id
+	for i in range(count):
+		var new_child := _instantiate_asset_resource(asset)
+		add_child(new_child)
+		_apply_preview_material(new_child)
+		if is_brush:
+			_apply_brush_instance_transform(new_child, rng)
+		else:
+			_apply_single_instance_transform(new_child, rng)
 
-			for i in range(count):
-				var new_child = _instantiate_asset_resource(asset)
-				add_child(new_child)
-				_apply_preview_material(new_child)
-
-				if not is_brush:
-					_apply_single_instance_transform(new_child, rng)
-				else:
-					_apply_brush_instance_transform(new_child, rng)
-
-		var new_rids: Array[RID] = []
-		for child in _get_asset_children():
-			if not child.is_queued_for_deletion():
-				new_rids.append_array(CollisionRids.collect(child))
-		# Surface placement shares this array while the brush replaces preview children.
-		preview_rids.assign(new_rids)
+	# Keep excluding the bodies queued for deletion until they leave the physics space.
+	preview_rids.assign(CollisionRids.collect(self))
 
 
 func _apply_brush_instance_transform(node: Node3D, rng: RandomNumberGenerator) -> void:
@@ -170,27 +162,7 @@ func get_children_transforms() -> Array[Transform3D]:
 	return transforms
 
 
-func get_brush_transforms(camera: Camera3D, strategy: AssetPlacementStrategy) -> Array[Transform3D]:
-	var transforms: Array[Transform3D] = []
-	var local_bottom := _get_local_bottom()
-	var preview_basis := global_transform.basis.orthonormalized()
-	for child_transform in get_children_transforms():
-		var contact_point := child_transform * local_bottom
-		var hit := strategy.get_brush_placement_point(camera, contact_point, options)
-		if hit == null:
-			continue
-
-		var new_basis := child_transform.basis
-		if options.align_normals:
-			# Replace the surface frame while preserving the child's rotation and scale.
-			var surface_basis := _get_safe_basis(hit.normal, preview_basis.z)
-			new_basis = surface_basis * preview_basis.inverse() * child_transform.basis
-		transforms.append(Transform3D(new_basis, hit.position - new_basis * local_bottom))
-
-	return transforms
-
-
-func _get_local_bottom() -> Vector3:
+func get_local_contact_point() -> Vector3:
 	return Vector3.ZERO if options.use_asset_origin else Vector3(0, preview_aabb.position.y, 0)
 
 
@@ -216,28 +188,3 @@ func _apply_preview_material(node: Node) -> void:
 			node.set_surface_override_material(i, preview_material)
 	for child in node.get_children():
 		_apply_preview_material(child)
-
-
-func _get_safe_basis(up: Vector3, forward_hint: Vector3) -> Basis:
-	up = up.normalized()
-	var forward = forward_hint.normalized()
-
-	if abs(up.dot(forward)) > 0.99:
-		if abs(up.dot(Vector3.UP)) < 0.9:
-			forward = Vector3.UP
-		else:
-			forward = Vector3.FORWARD
-
-	var right = up.cross(forward).normalized()
-
-	if right.length() < 0.001:
-		right = up.cross(Vector3.FORWARD).normalized()
-		if right.length() < 0.001:
-			right = up.cross(Vector3.RIGHT).normalized()
-
-	forward = right.cross(up).normalized()
-
-	if up.length() < 0.001 or right.length() < 0.001 or forward.length() < 0.001:
-		return Basis()
-
-	return Basis(right, up, forward).orthonormalized()

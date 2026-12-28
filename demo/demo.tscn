@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://drj3q1i5nrukw" path="res://demo/assets/kenney_platformer_kit/block-grass-large-tall.glb" id="13_x31ta"]
 [ext_resource type="PackedScene" uid="uid://4em4ruq74yj6" path="res://demo/assets/kenney_platformer_kit/block-snow-large.glb" id="14_d1m6b"]
 [ext_resource type="Texture2D" uid="uid://cocpqdp3iyrij" path="res://demo/assets/kenney_factory_kit/GLB format/Textures/colormap.png" id="14_x31ta"]
+[ext_resource type="PackedScene" uid="uid://dy1lt75rjdrqb" path="res://demo/assets/kenney_platformer_kit/arrow.glb" id="17_d1m6b"]
+[ext_resource type="PackedScene" uid="uid://bt3hbhtvxvj0e" path="res://demo/assets/kenney_factory_kit/GLB format/arrow-rounded.glb" id="18_k1rqu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5hjng"]
 size = Vector3(170.30682, 0.1, 146.00836)
@@ -1100,83 +1102,83 @@ script = ExtResource("10_1rqa4")
 source_asset_id = "uid://46cojdkrh1rr"
 source_mesh_path = NodePath("flowers-tall")
 
-[node name="grass-patch" type="Node3D" parent="castle-door" unique_id=691608140 instance=ExtResource("11_nk31j")]
+[node name="grass-patch" parent="castle-door" unique_id=691608140 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.579979, -2.3841858e-07, 0.26869392)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (1)" type="Node3D" parent="castle-door" unique_id=1546264842 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (1)" parent="castle-door" unique_id=1546264842 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.471348, -2.3841858e-07, -1.0439215)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (2)" type="Node3D" parent="castle-door" unique_id=2077145624 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (2)" parent="castle-door" unique_id=2077145624 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.182552, -2.3841858e-07, -1.2938042)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (3)" type="Node3D" parent="castle-door" unique_id=1380239622 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (3)" parent="castle-door" unique_id=1380239622 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 29.306648, -4.7683716e-07, -2.2131386)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (4)" type="Node3D" parent="castle-door" unique_id=2139357454 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (4)" parent="castle-door" unique_id=2139357454 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 29.654655, -2.3841858e-07, -0.92706966)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (5)" type="Node3D" parent="castle-door" unique_id=701151236 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (5)" parent="castle-door" unique_id=701151236 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.413261, -2.3841858e-07, 0.17815399)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (6)" type="Node3D" parent="castle-door" unique_id=695284431 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (6)" parent="castle-door" unique_id=695284431 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.34098, -2.3841858e-07, 1.4959145)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (7)" type="Node3D" parent="castle-door" unique_id=816815008 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (7)" parent="castle-door" unique_id=816815008 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 31.651009, -2.3841858e-07, 1.8037109)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (8)" type="Node3D" parent="castle-door" unique_id=854148295 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (8)" parent="castle-door" unique_id=854148295 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.779675, -2.3841858e-07, 0.8119564)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (9)" type="Node3D" parent="castle-door" unique_id=1939329418 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (9)" parent="castle-door" unique_id=1939329418 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 29.531822, -2.3841858e-07, 0.24042892)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (10)" type="Node3D" parent="castle-door" unique_id=846096070 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (10)" parent="castle-door" unique_id=846096070 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 30.715359, -2.3841858e-07, 0.8230705)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (11)" type="Node3D" parent="castle-door" unique_id=1454004426 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (11)" parent="castle-door" unique_id=1454004426 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 34.198654, -2.3841858e-07, 1.225132)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (12)" type="Node3D" parent="castle-door" unique_id=197145039 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (12)" parent="castle-door" unique_id=197145039 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 35.43726, -2.3841858e-07, 0.6089153)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (13)" type="Node3D" parent="castle-door" unique_id=2020274740 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (13)" parent="castle-door" unique_id=2020274740 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 36.16568, -2.3841858e-07, -0.5227394)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (14)" type="Node3D" parent="castle-door" unique_id=823206663 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (14)" parent="castle-door" unique_id=823206663 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 35.18852, -2.3841858e-07, 0.35788155)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (15)" type="Node3D" parent="castle-door" unique_id=331315220 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (15)" parent="castle-door" unique_id=331315220 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 36.53271, -2.3841858e-07, -0.15716743)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (16)" type="Node3D" parent="castle-door" unique_id=1514220263 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (16)" parent="castle-door" unique_id=1514220263 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 37.386997, -2.3841858e-07, -1.2227201)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="grass-patch (17)" type="Node3D" parent="castle-door" unique_id=973844922 instance=ExtResource("11_nk31j")]
+[node name="grass-patch (17)" parent="castle-door" unique_id=973844922 instance=ExtResource("11_nk31j")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 38.276447, -4.7683716e-07, -2.36594)
 metadata/asset_placer_res_id = "uid://btmwod1kl6orx"
 
-[node name="palm-bend" type="Node3D" parent="castle-door" unique_id=386532476 instance=ExtResource("12_fy1p0")]
+[node name="palm-bend" parent="castle-door" unique_id=386532476 instance=ExtResource("12_fy1p0")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 36.092014, -2.3841858e-07, -3.1711273)
 metadata/asset_placer_res_id = "uid://bbhsnhm54imxq"
 
-[node name="palm-bend (1)" type="Node3D" parent="castle-door" unique_id=697952434 instance=ExtResource("12_fy1p0")]
+[node name="palm-bend (1)" parent="castle-door" unique_id=697952434 instance=ExtResource("12_fy1p0")]
 transform = Transform3D(0.17364818, 0, 0.9848067, 0, 1, 0, -0.9848068, 0, 0.17364818, 27.605915, -2.3841858e-07, -3.625351)
 metadata/asset_placer_res_id = "uid://bbhsnhm54imxq"
 
@@ -1212,275 +1214,275 @@ source_mesh_path = NodePath("rocks-sand-b")
 
 [node name="Foliage" type="Node3D" parent="." unique_id=2097886192]
 
-[node name="block-grass-large-tall2" type="Node3D" parent="Foliage" unique_id=429609262 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2" parent="Foliage" unique_id=429609262 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -18.733002, 0.46870232, -16.848171)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (1)" type="Node3D" parent="Foliage" unique_id=518455167 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (1)" parent="Foliage" unique_id=518455167 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -16.973236, 0.46870232, -15.439344)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (2)" type="Node3D" parent="Foliage" unique_id=1420681730 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (2)" parent="Foliage" unique_id=1420681730 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -15.176727, 0.46870232, -14.216028)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (3)" type="Node3D" parent="Foliage" unique_id=289131754 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (3)" parent="Foliage" unique_id=289131754 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -13.264572, 0.46870232, -13.2101)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (4)" type="Node3D" parent="Foliage" unique_id=878614151 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (4)" parent="Foliage" unique_id=878614151 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -11.258255, 0.46870232, -11.9283495)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (5)" type="Node3D" parent="Foliage" unique_id=1477949759 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (5)" parent="Foliage" unique_id=1477949759 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -9.304436, 0.46870232, -10.776801)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (6)" type="Node3D" parent="Foliage" unique_id=989309930 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (6)" parent="Foliage" unique_id=989309930 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -7.4353714, 0.46870232, -9.543609)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (7)" type="Node3D" parent="Foliage" unique_id=900667924 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (7)" parent="Foliage" unique_id=900667924 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -9.017296, 0.46870232, -8.03811)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (8)" type="Node3D" parent="Foliage" unique_id=876653222 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (8)" parent="Foliage" unique_id=876653222 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -11.166401, 0.46870232, -7.7905984)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (9)" type="Node3D" parent="Foliage" unique_id=1097664996 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (9)" parent="Foliage" unique_id=1097664996 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -13.607395, 0.46870232, -7.5947537)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (10)" type="Node3D" parent="Foliage" unique_id=196376663 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (10)" parent="Foliage" unique_id=196376663 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -15.974724, 0.46870232, -7.40482)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (11)" type="Node3D" parent="Foliage" unique_id=1816599959 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (11)" parent="Foliage" unique_id=1816599959 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -18.192135, 0.46870232, -7.293286)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (12)" type="Node3D" parent="Foliage" unique_id=1439749125 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (12)" parent="Foliage" unique_id=1439749125 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -20.403969, 0.46870232, -7.3065047)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (13)" type="Node3D" parent="Foliage" unique_id=1415612562 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (13)" parent="Foliage" unique_id=1415612562 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -22.731308, 0.46870232, -7.297026)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (14)" type="Node3D" parent="Foliage" unique_id=1266852965 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (14)" parent="Foliage" unique_id=1266852965 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -24.86293, 0.46870232, -6.991834)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (15)" type="Node3D" parent="Foliage" unique_id=1737074662 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (15)" parent="Foliage" unique_id=1737074662 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -27.072739, 0.46870232, -6.804049)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-grass-large-tall2 (16)" type="Node3D" parent="Foliage" unique_id=1204921829 instance=ExtResource("13_x31ta")]
+[node name="block-grass-large-tall2 (16)" parent="Foliage" unique_id=1204921829 instance=ExtResource("13_x31ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -29.198032, 0.46870232, -6.399814)
 metadata/asset_placer_res_id = "uid://drj3q1i5nrukw"
 
-[node name="block-snow-large2" type="Node3D" parent="Foliage" unique_id=1153037201 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2" parent="Foliage" unique_id=1153037201 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -29.450699, 0.46870422, -1.1107212)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (1)" type="Node3D" parent="Foliage" unique_id=208625940 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (1)" parent="Foliage" unique_id=208625940 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.676361, 0.46870232, -0.6957374)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (2)" type="Node3D" parent="Foliage" unique_id=119783899 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (2)" parent="Foliage" unique_id=119783899 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.815945, 0.46870232, 1.5906522)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (3)" type="Node3D" parent="Foliage" unique_id=569912818 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (3)" parent="Foliage" unique_id=569912818 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.63681, 0.46870232, 3.7287517)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (4)" type="Node3D" parent="Foliage" unique_id=1740481907 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (4)" parent="Foliage" unique_id=1740481907 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.3472595, 0.46870232, 5.8108726)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (5)" type="Node3D" parent="Foliage" unique_id=1766336005 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (5)" parent="Foliage" unique_id=1766336005 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.28373, 0.4687004, 8.209556)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (6)" type="Node3D" parent="Foliage" unique_id=1017600416 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (6)" parent="Foliage" unique_id=1017600416 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.424957, 0.46870232, 10.522879)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (7)" type="Node3D" parent="Foliage" unique_id=1516115951 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (7)" parent="Foliage" unique_id=1516115951 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.03104, 0.4687004, 12.747994)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (8)" type="Node3D" parent="Foliage" unique_id=1637104792 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (8)" parent="Foliage" unique_id=1637104792 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -10.827141, 0.46870232, 13.001146)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (9)" type="Node3D" parent="Foliage" unique_id=177757856 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (9)" parent="Foliage" unique_id=177757856 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -13.278778, 0.46870422, 12.162237)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (10)" type="Node3D" parent="Foliage" unique_id=1654708445 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (10)" parent="Foliage" unique_id=1654708445 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -15.408455, 0.46870422, 11.466698)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (11)" type="Node3D" parent="Foliage" unique_id=91224560 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (11)" parent="Foliage" unique_id=91224560 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -17.324112, 0.46870232, 10.613726)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (12)" type="Node3D" parent="Foliage" unique_id=1395816373 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (12)" parent="Foliage" unique_id=1395816373 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -19.448296, 0.46870232, 9.706503)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (13)" type="Node3D" parent="Foliage" unique_id=39574875 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (13)" parent="Foliage" unique_id=39574875 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -21.442886, 0.4687004, 8.788421)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (14)" type="Node3D" parent="Foliage" unique_id=581746185 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (14)" parent="Foliage" unique_id=581746185 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -23.598465, 0.4687004, 7.9007883)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (15)" type="Node3D" parent="Foliage" unique_id=1174721485 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (15)" parent="Foliage" unique_id=1174721485 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -25.552551, 0.46870422, 7.0741353)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (16)" type="Node3D" parent="Foliage" unique_id=350685314 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (16)" parent="Foliage" unique_id=350685314 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -27.628212, 0.46870232, 6.2240252)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (17)" type="Node3D" parent="Foliage" unique_id=1424726352 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (17)" parent="Foliage" unique_id=1424726352 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -21.889206, 0.46870232, 2.9773552)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (18)" type="Node3D" parent="Foliage" unique_id=414318605 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (18)" parent="Foliage" unique_id=414318605 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -21.969158, 0.46870422, 5.4669147)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (19)" type="Node3D" parent="Foliage" unique_id=12057404 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (19)" parent="Foliage" unique_id=12057404 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -22.109436, 0.46870232, 7.7646556)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (20)" type="Node3D" parent="Foliage" unique_id=1509772966 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (20)" parent="Foliage" unique_id=1509772966 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -22.185814, 0.46870422, 10.198218)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (21)" type="Node3D" parent="Foliage" unique_id=1630995055 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (21)" parent="Foliage" unique_id=1630995055 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -22.022842, 0.4687004, 12.284615)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (22)" type="Node3D" parent="Foliage" unique_id=1998021950 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (22)" parent="Foliage" unique_id=1998021950 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -30.001396, 0.46870232, 13.348023)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (23)" type="Node3D" parent="Foliage" unique_id=2126370017 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (23)" parent="Foliage" unique_id=2126370017 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -7.6348877, 0.46870232, 25.950325)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (24)" type="Node3D" parent="Foliage" unique_id=1675081307 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (24)" parent="Foliage" unique_id=1675081307 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.512962, 0.46870232, 23.842867)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (25)" type="Node3D" parent="Foliage" unique_id=1108528981 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (25)" parent="Foliage" unique_id=1108528981 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -10.059196, 0.46870232, 22.04551)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (26)" type="Node3D" parent="Foliage" unique_id=1452232943 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (26)" parent="Foliage" unique_id=1452232943 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -11.745361, 0.46870232, 20.630064)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (27)" type="Node3D" parent="Foliage" unique_id=958793724 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (27)" parent="Foliage" unique_id=958793724 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -13.70274, 0.46870232, 19.231836)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (28)" type="Node3D" parent="Foliage" unique_id=1735277012 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (28)" parent="Foliage" unique_id=1735277012 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -15.7634735, 0.46870232, 18.556799)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (29)" type="Node3D" parent="Foliage" unique_id=975631318 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (29)" parent="Foliage" unique_id=975631318 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -18.100098, 0.46870232, 17.958513)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (30)" type="Node3D" parent="Foliage" unique_id=1741671442 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (30)" parent="Foliage" unique_id=1741671442 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -20.531197, 0.46870232, 17.818134)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (31)" type="Node3D" parent="Foliage" unique_id=127299226 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (31)" parent="Foliage" unique_id=127299226 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -22.67818, 0.46870232, 17.863146)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (32)" type="Node3D" parent="Foliage" unique_id=1403682420 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (32)" parent="Foliage" unique_id=1403682420 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -24.855942, 0.46870232, 18.476416)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (33)" type="Node3D" parent="Foliage" unique_id=1648290926 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (33)" parent="Foliage" unique_id=1648290926 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -26.920029, 0.46870232, 19.410864)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (34)" type="Node3D" parent="Foliage" unique_id=902749495 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (34)" parent="Foliage" unique_id=902749495 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -28.604595, 0.46870232, 20.673845)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (35)" type="Node3D" parent="Foliage" unique_id=821541933 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (35)" parent="Foliage" unique_id=821541933 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -29.823689, 0.46870232, 22.650139)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (36)" type="Node3D" parent="Foliage" unique_id=2056619417 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (36)" parent="Foliage" unique_id=2056619417 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -30.431427, 0.46870232, 24.71851)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (37)" type="Node3D" parent="Foliage" unique_id=666149372 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (37)" parent="Foliage" unique_id=666149372 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -30.132858, 0.46870232, 26.831741)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (38)" type="Node3D" parent="Foliage" unique_id=193478048 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (38)" parent="Foliage" unique_id=193478048 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -29.155472, 0.46870232, 28.781837)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (39)" type="Node3D" parent="Foliage" unique_id=2137671663 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (39)" parent="Foliage" unique_id=2137671663 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -27.78284, 0.46870232, 30.65621)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (40)" type="Node3D" parent="Foliage" unique_id=192635468 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (40)" parent="Foliage" unique_id=192635468 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -26.05833, 0.46870232, 32.03794)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (41)" type="Node3D" parent="Foliage" unique_id=1236532040 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (41)" parent="Foliage" unique_id=1236532040 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -24.064896, 0.46870232, 32.947685)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (42)" type="Node3D" parent="Foliage" unique_id=973494744 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (42)" parent="Foliage" unique_id=973494744 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -21.981728, 0.46870232, 33.450577)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (43)" type="Node3D" parent="Foliage" unique_id=1806575449 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (43)" parent="Foliage" unique_id=1806575449 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -19.889153, 0.46870232, 33.63109)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (44)" type="Node3D" parent="Foliage" unique_id=1142916239 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (44)" parent="Foliage" unique_id=1142916239 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -17.629486, 0.46870232, 33.26615)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (45)" type="Node3D" parent="Foliage" unique_id=729093031 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (45)" parent="Foliage" unique_id=729093031 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -15.4518585, 0.46870232, 32.493652)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (46)" type="Node3D" parent="Foliage" unique_id=189649801 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (46)" parent="Foliage" unique_id=189649801 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -13.501686, 0.46870232, 31.718884)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (47)" type="Node3D" parent="Foliage" unique_id=251994989 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (47)" parent="Foliage" unique_id=251994989 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -11.6167755, 0.46870232, 30.5897)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (48)" type="Node3D" parent="Foliage" unique_id=55727949 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (48)" parent="Foliage" unique_id=55727949 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -10.018005, 0.46870232, 29.233011)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (49)" type="Node3D" parent="Foliage" unique_id=999099903 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (49)" parent="Foliage" unique_id=999099903 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -8.5419235, 0.46870232, 27.582914)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
-[node name="block-snow-large2 (50)" type="Node3D" parent="Foliage" unique_id=1237049800 instance=ExtResource("14_d1m6b")]
+[node name="block-snow-large2 (50)" parent="Foliage" unique_id=1237049800 instance=ExtResource("14_d1m6b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -7.4209824, 0.46870232, 25.79375)
 metadata/asset_placer_res_id = "uid://4em4ruq74yj6"
 
@@ -1495,3 +1497,139 @@ multimesh = SubResource("MultiMesh_x31ta")
 script = ExtResource("10_1rqa4")
 source_asset_id = "uid://46cojdkrh1rr"
 source_mesh_path = NodePath("flowers-tall")
+
+[node name="arrow2" type="Node3D" parent="." unique_id=1260051401 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.05163271, 0.6872262, 0.7246062, -0.084988676, -0.7199181, 0.68883586, 0.9950433, -0.097149804, 0.021235125, -17, 0.46870232, 4.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (1)" type="Node3D" parent="." unique_id=2087348825 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.9589408, -0.16327427, 0.23189223, -0.28207618, 0.63391006, -0.7201327, -0.029419672, -0.755976, -0.65393806, -9, 0.46870232, 2.0000002)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (2)" type="Node3D" parent="." unique_id=413810750 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.46645704, 0.4609526, 0.754944, 0.55910707, -0.8150109, 0.15217286, 0.68543214, 0.35111246, -0.63788944, -14, 0.46870232, -7.000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (3)" type="Node3D" parent="." unique_id=1185100050 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.0386289, -0.18614186, 0.98176324, -0.72088635, -0.6751806, -0.15637824, 0.691976, -0.71378046, -0.10810566, -16, 0.46870232, -7.000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (4)" type="Node3D" parent="." unique_id=1489923784 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.5267233, -0.46090022, 0.7142363, -0.23098111, -0.73102105, -0.64207166, 0.8180529, -0.50316924, 0.27858663, -12, 0.46870232, -5.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (5)" type="Node3D" parent="." unique_id=1060762236 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.5145429, 0.3352128, 0.78922623, 0.24265227, -0.825871, 0.5089764, 0.82241464, 0.45339778, 0.34360594, -18, 0.46870232, -2.0000002)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (6)" type="Node3D" parent="." unique_id=287784291 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.38829696, -0.86965066, 0.30484962, -0.9212862, 0.37401158, -0.106522165, -0.021380218, -0.32221603, -0.94642484, -16, 0.4687004, -3.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (7)" type="Node3D" parent="." unique_id=1413765849 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.3828498, 0.025272992, 0.92346483, -0.9130951, 0.16216342, 0.37411273, -0.1402973, -0.9864403, 0.08516089, -18, 0.46870232, 1.0000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (8)" type="Node3D" parent="." unique_id=1845123833 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.1517738, -0.19262454, 0.969464, -0.25141603, -0.9410426, -0.22633772, 0.9559053, -0.27809098, 0.09439673, -16, 0.46870232, -4.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (9)" type="Node3D" parent="." unique_id=522026239 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.22222753, 0.051480267, 0.9736348, 0.6923554, 0.7114389, 0.120409995, -0.686483, 0.7008598, -0.193744, -17, 0.46870422, -5.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (10)" type="Node3D" parent="." unique_id=42354238 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.039172795, 0.09026727, 0.9951469, 0.027446628, -0.99563277, 0.089230925, 0.99885553, 0.02381802, -0.041479252, -14, 0.46870232, -6.000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (11)" type="Node3D" parent="." unique_id=1823473544 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.54187673, -0.4586735, 0.70426434, 0.010856926, -0.8417033, -0.5398312, 0.840388, -0.2848758, 0.46107927, -19, 0.4687004, -1.0000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (12)" type="Node3D" parent="." unique_id=115916673 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.55670476, -0.458479, 0.69273144, 0.763419, -0.04641834, -0.64423347, 0.32752302, 0.8874923, 0.32417026, -11, 0.46870422, -2.0000002)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (13)" type="Node3D" parent="." unique_id=1971555319 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.8495395, -0.19694535, 0.48938242, 0.039963514, -0.94905674, -0.31256074, 0.52600914, -0.24597526, 0.814132, -19, 0.46870232, -3.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (14)" type="Node3D" parent="." unique_id=2117222419 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.0007596869, -0.00214979, 0.9999974, -0.4943925, -0.8692359, -0.002244264, 0.86923856, -0.49439296, -0.00040249297, -11, 0.46870232, -3.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (15)" type="Node3D" parent="." unique_id=899192338 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.5821648, 0.31335455, 0.75026196, -0.4632407, -0.88616836, 0.01066618, 0.66820073, -0.34134245, 0.66105473, -15, 0.46870422, -2.0000002)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (16)" type="Node3D" parent="." unique_id=2051298376 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.012197473, 0.015232846, 0.99980956, 0.50180614, -0.86495125, 0.007056246, 0.86489415, 0.5016246, -0.018194158, -20, 0.46870232, 2.0000002)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (17)" type="Node3D" parent="." unique_id=1758716341 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.11966324, 0.7438281, 0.6575716, 0.7188756, -0.5217371, 0.45935643, 0.6847618, 0.41774416, -0.59715265, -9, 0.46870232, -4.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (18)" type="Node3D" parent="." unique_id=1994024895 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.017650917, -0.0011633901, 0.99984354, -0.92662615, 0.37564686, -0.015921267, -0.3755696, -0.9267622, -0.0077085397, -20, 0.46870422, 1.0000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (19)" type="Node3D" parent="." unique_id=72195580 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.27300432, -0.6537652, 0.7057335, -0.61613417, -0.44457293, -0.6501797, 0.7388149, -0.6123284, -0.28143677, -12, 0.46870232, 6.000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (20)" type="Node3D" parent="." unique_id=598724735 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(0.7417761, -0.13502914, 0.6569135, 0.16018791, -0.9154959, -0.36906257, 0.6512358, 0.37899143, -0.657463, -19, 0.46870232, 5.0000005)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow2 (21)" type="Node3D" parent="." unique_id=1632671949 instance=ExtResource("17_d1m6b")]
+transform = Transform3D(-0.56492066, -0.10103908, 0.81893575, -0.75956005, -0.3240866, -0.56394726, 0.32238683, -0.9406164, 0.10633798, -19, 0.46870422, 1.0000001)
+metadata/asset_placer_res_id = "uid://dy1lt75rjdrqb"
+
+[node name="arrow-rounded2" type="Node3D" parent="." unique_id=183846932 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(0.05163271, 0.6872262, 0.7246062, -0.084988676, -0.7199181, 0.68883586, 0.9950433, -0.097149804, 0.021235125, -26, 0.46870232, -20.000002)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (1)" type="Node3D" parent="." unique_id=1420779175 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.9589408, -0.16327427, 0.23189223, -0.28207618, 0.63391006, -0.7201327, -0.029419672, -0.755976, -0.65393806, -18, 0.46870422, -22.000002)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (2)" type="Node3D" parent="." unique_id=2100980817 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(0.46645704, 0.4609526, 0.754944, 0.55910707, -0.8150109, 0.15217286, 0.68543214, 0.35111246, -0.63788944, -23, 0.46870232, -31.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (3)" type="Node3D" parent="." unique_id=2015273187 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.0386289, -0.18614186, 0.98176324, -0.72088635, -0.6751806, -0.15637824, 0.691976, -0.71378046, -0.10810566, -25, 0.46870232, -31.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (4)" type="Node3D" parent="." unique_id=1159106591 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.5267233, -0.46090022, 0.7142363, -0.23098111, -0.73102105, -0.64207166, 0.8180529, -0.50316924, 0.27858663, -21, 0.46870232, -29.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (5)" type="Node3D" parent="." unique_id=2076905616 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.5145429, 0.3352128, 0.78922623, 0.24265227, -0.825871, 0.5089764, 0.82241464, 0.45339778, 0.34360594, -27, 0.46870232, -26.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (6)" type="Node3D" parent="." unique_id=2127287329 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.38829696, -0.86965066, 0.30484962, -0.9212862, 0.37401158, -0.106522165, -0.021380218, -0.32221603, -0.94642484, -25, 0.46870232, -27.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (7)" type="Node3D" parent="." unique_id=135991436 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(0.3828498, 0.025272992, 0.92346483, -0.9130951, 0.16216342, 0.37411273, -0.1402973, -0.9864403, 0.08516089, -27, 0.46870232, -23.000002)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (8)" type="Node3D" parent="." unique_id=198497073 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.1517738, -0.19262454, 0.969464, -0.25141603, -0.9410426, -0.22633772, 0.9559053, -0.27809098, 0.09439673, -25, 0.46870232, -28.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (9)" type="Node3D" parent="." unique_id=884481627 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.22222753, 0.051480267, 0.9736348, 0.6923554, 0.7114389, 0.120409995, -0.686483, 0.7008598, -0.193744, -26, 0.46870232, -29.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (10)" type="Node3D" parent="." unique_id=1745852681 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(0.039172795, 0.09026727, 0.9951469, 0.027446628, -0.99563277, 0.089230925, 0.99885553, 0.02381802, -0.041479252, -23, 0.46870232, -30.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"
+
+[node name="arrow-rounded2 (11)" type="Node3D" parent="." unique_id=219629895 instance=ExtResource("18_k1rqu")]
+transform = Transform3D(-0.54187673, -0.4586735, 0.70426434, 0.010856926, -0.8417033, -0.5398312, 0.840388, -0.2848758, 0.46107927, -28, 0.46870232, -25.000004)
+metadata/asset_placer_res_id = "uid://bt3hbhtvxvj0e"

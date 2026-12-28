@@ -46,3 +46,7 @@ test={
 "script": null
 ), null]
 }
+
+[physics]
+
+3d/run_on_separate_thread=true

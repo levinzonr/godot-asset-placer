@@ -1,6 +1,8 @@
 class_name AssetPlacer
 extends RefCounted
 
+enum PlacementAction { PREVIEW, PLACE, DRAG }
+
 const META_ASSET_ID = SceneInstancingStrategy.META_ASSET_ID
 const DEBOUNCE_DELAY_SEC: float = 0.3
 
@@ -20,20 +22,23 @@ var _is_node_transform_mode: bool = false
 var _original_transform: Transform3D
 var _placement_strategy: AssetPlacementStrategy
 var _instancing_strategy: InstancingStrategy
+var _threaded_physics: bool
 
 var _presenter: AssetPlacerPresenter:
 	get:
 		return AssetPlacerPresenter.instance
 
 
-func _init(undo_redo: EditorUndoRedoManager):
+func _init(undo_redo: EditorUndoRedoManager, threaded_physics: bool = false):
 	self.undo_redo = undo_redo
+	_threaded_physics = threaded_physics
 	set_instancing_mode(SceneInstancingStrategy.new())
 
 
 func set_instancing_mode(strategy: InstancingStrategy) -> void:
 	if strategy == null or strategy == _instancing_strategy:
 		return
+	cancel_pending_placement()
 	end_stroke()
 	strategy.setup(undo_redo)
 
@@ -65,6 +70,37 @@ func start_node_transform(node: Node3D, placement: GapPlacementMode):
 	preview_node = node
 	_original_transform = node.global_transform
 	set_placement_mode(placement)
+
+
+func request_placement(
+	camera: Camera3D, position: Vector2, action: PlacementAction
+) -> AssetPlacementStrategy.ActionResult:
+	if not is_instance_valid(preview_node) or _placement_strategy == null:
+		return AssetPlacementStrategy.ActionResult.SKIPPED
+
+	return _placement_strategy.dispatch_placement(
+		camera.get_tree(),
+		_threaded_physics,
+		_apply_placement.bind(weakref(camera), position, action)
+	)
+
+
+func cancel_pending_placement() -> void:
+	if _placement_strategy:
+		_placement_strategy.cancel_deferred_placement()
+
+
+func _apply_placement(camera_ref: WeakRef, position: Vector2, action: PlacementAction) -> bool:
+	var camera := camera_ref.get_ref() as Camera3D
+	if not camera or not camera.is_inside_tree() or not _presenter.plugin_is_active():
+		return false
+	if not move_preview(position, camera):
+		return false
+	if action == PlacementAction.PLACE:
+		return place_asset(camera)
+	if action == PlacementAction.DRAG and should_drag_place():
+		place_asset(camera)
+	return true
 
 
 func move_preview(mouse_position: Vector2, camera: Camera3D) -> bool:
@@ -187,7 +223,14 @@ func should_drag_place() -> bool:
 
 func _get_brush_transforms(camera: Camera3D) -> Array[Transform3D]:
 	if preview_node is AssetPreviewContainer and _placement_strategy != null:
-		return preview_node.get_brush_transforms(camera, _placement_strategy)
+		var preview := preview_node as AssetPreviewContainer
+		return _placement_strategy.resolve_brush_transforms(
+			camera,
+			preview.get_children_transforms(),
+			preview.get_local_contact_point(),
+			preview.global_transform.basis.orthonormalized(),
+			preview.options
+		)
 	return []
 
 
@@ -266,6 +309,7 @@ func _undo_node_transform(node: Node3D, original_transform: Transform3D):
 
 
 func stop_placement():
+	cancel_pending_placement()
 	end_stroke()
 	_has_placement_point = false
 	self.asset = null
@@ -278,5 +322,6 @@ func stop_placement():
 
 
 func set_placement_mode(placement_mode: GapPlacementMode):
+	cancel_pending_placement()
 	_has_placement_point = false
 	_placement_strategy = placement_mode.create_strategy(preview_node)
