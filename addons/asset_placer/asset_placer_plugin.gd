@@ -240,8 +240,15 @@ func _on_dock_visibility_changed():
 		_deactivate_plugin()
 
 
+func _ensure_3d_editor_visible() -> void:
+	# Reselecting the active 3D tab moves keyboard focus away from the viewport.
+	var container := EditorInterface.get_editor_viewport_3d().get_parent() as Control
+	if not container or not container.is_visible_in_tree():
+		EditorInterface.set_main_screen_editor("3D")
+
+
 func start_placement(asset: AssetResource):
-	EditorInterface.set_main_screen_editor("3D")
+	_ensure_3d_editor_visible()
 	AssetPlacerContextUtil.select_context()
 	_asset_placer.start_placement(get_tree().root, asset, _presenter.placement_mode)
 
@@ -289,7 +296,7 @@ func _toggle_plugin_active() -> void:
 	if _presenter.plugin_is_active():
 		_deactivate_plugin()
 	else:
-		EditorInterface.set_main_screen_editor("3D")
+		_ensure_3d_editor_visible()
 		AssetPlacerContextUtil.select_context()
 		_presenter.set_active(true)
 		_show_asset_placer_dock()
