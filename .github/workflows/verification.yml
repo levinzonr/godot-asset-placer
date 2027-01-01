@@ -68,7 +68,10 @@ jobs:
           PY
 
       - name: Import project
+        timeout-minutes: 2
         run: |
+          # Tests don't use demo assets. Importing their textures can loop on colormap.png.
+          touch demo/.gdignore
           mkdir -p reports
           godot --headless --editor --import --path . --log-file reports/import.log
 
