@@ -1,5 +1,13 @@
 # Godot Asset Placer Changelog
 
+## 1.7.5
+
+### 🐛 Fixed
+
+- Fixed placement shortcuts intermittently becoming unresponsive after using an asset palette shortcut while the 3D viewport was already open ([#130](https://github.com/levinzonr/godot-asset-placer/pull/130)).
+
+---
+
 ## 1.7.4
 
 ### 🐛 Fixed
